@@ -118,10 +118,10 @@ p{margin:0}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-scroll{overflow-x:auto;scrollbar-width:none}
 .nav-scroll::-webkit-scrollbar{display:none}
-.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:10px 0;white-space:nowrap}
-.nav a{display:block;text-decoration:none;font-size:15px;font-weight:500;padding:7px 15px;border-radius:999px;color:var(--muted)}
-.nav a:hover{background:var(--surface);color:var(--ink)}
-.nav a.on{background:var(--ink);color:var(--bg)}
+.nav-scroll ul{display:flex;gap:6px;list-style:none;margin:0;padding:10px 0;white-space:nowrap}
+.nav-scroll a{display:block;text-decoration:none;font-size:15px;font-weight:500;padding:7px 15px;border-radius:999px;color:var(--muted)}
+.nav-scroll a:hover{background:var(--surface);color:var(--ink)}
+.nav-scroll a.on{background:var(--ink);color:var(--bg)}
 
 /* ===== SECTION SHELL ===== */
 section{scroll-margin-top:72px}
@@ -447,7 +447,7 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
 .mail button{font:600 14px var(--f-body);padding:10px 18px;border-radius:999px;border:0;background:var(--sun);color:#3A2700;cursor:pointer}
 
 /* ===== FLOATING "BACK" CONTROL ===== */
-.jump{position:fixed;z-index:14;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;transition:opacity .25s,transform .25s}
+.jump{position:fixed;z-index:14;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;transition:opacity .25s,transform .25s}
 .jump.show{opacity:1;transform:none;pointer-events:auto}
 .jump a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--ink);color:var(--bg);box-shadow:0 10px 24px -10px rgba(10,20,60,.55),0 0 0 3px color-mix(in srgb,var(--bg) 70%,transparent);transition:transform .15s}
 .jump a:hover{transform:translateY(-2px)}
@@ -547,6 +547,33 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
 @media (prefers-reduced-motion: reduce){.page-enter{animation:none}}
 @media (max-width:860px){.ph-row{grid-template-columns:auto 1fr}.ph-tip{grid-column:1/-1;max-width:none}}
 @media (max-width:620px){.ph-row{grid-template-columns:1fr;gap:16px}.ph-ic{width:64px;height:64px;border-radius:20px}.ph-ic svg{width:30px;height:30px}.page-hero{padding:18px 0 24px;margin-bottom:30px}.pager{grid-template-columns:1fr}.pg-next{order:-1}.explore{max-width:none;width:100%}}
+
+/* compact nav + topic menu */
+.nav-bar{display:flex;align-items:center;gap:14px;min-height:62px}
+.nav-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px var(--f-display);white-space:nowrap}
+.nav-brand .jump-face{width:36px;height:36px}
+.nav-where{font-weight:600;font-size:15.5px;color:var(--muted);padding-inline-start:14px;border-inline-start:1.5px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nav-where:empty{display:none}
+.nav-menu-btn{margin-inline-start:auto;flex:none;display:inline-flex;align-items:center;gap:10px;font:600 15px var(--f-body);color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:10px 18px 10px 20px;cursor:pointer;transition:transform .15s}
+.nav-menu-btn:hover{transform:translateY(-1px)}
+.burger{position:relative;width:18px;height:14px;display:inline-block}
+.burger i{position:absolute;inset-inline:0;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s,top .25s}
+.burger i:nth-child(1){top:0}.burger i:nth-child(2){top:6px}.burger i:nth-child(3){top:12px}
+.nav-menu-btn.open .burger i:nth-child(1){top:6px;transform:rotate(45deg)}
+.nav-menu-btn.open .burger i:nth-child(2){opacity:0}
+.nav-menu-btn.open .burger i:nth-child(3){top:6px;transform:rotate(-45deg)}
+.topic-menu{position:absolute;inset-inline:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 30px 50px -30px rgba(10,20,60,.5);padding:18px 0 26px;max-height:calc(100vh - 80px);overflow:auto;animation:menuIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.tm-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tm-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--ct);color:var(--ink);text-decoration:none;transition:transform .15s;height:100%}
+.tm-item:hover{transform:translateY(-2px)}
+.tm-item .ic{width:42px;height:42px;border-radius:13px;background:var(--surface);color:var(--c)}
+.tm-t{display:flex;flex-direction:column;min-width:0}
+.tm-t b{font-family:var(--f-display);font-weight:600;font-size:16.5px}
+.tm-t small{font-size:13px;color:var(--ink);opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-item[aria-current]{box-shadow:inset 0 0 0 2.5px var(--c)}
+@media (prefers-reduced-motion: reduce){.topic-menu{animation:none}}
+@media (max-width:520px){.nav-brand>span:last-child{display:none}.tm-grid{grid-template-columns:1fr 1fr}.tm-t small{display:none}.nav-menu-btn{padding:10px 14px}}
 </style>
 </head>
 <body>
@@ -936,7 +963,6 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
 </main>
 
 <div class="jump" id="jump">
-  <a class="jump-main" href="#learn"><span class="jump-face" id="jumpFace" aria-hidden="true"></span>כל הנושאים</a>
   <a class="jump-top" href="#top" aria-label="חזרה לראש העמוד"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 </div>
 
@@ -982,7 +1008,7 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
 
   /* Floating back control: appears once the reader has passed the learning hub */
   const jump=$('#jump'),learn=$('#learn'),img=document.querySelector('.b-base');
-  if(img)$('#jumpFace').style.backgroundImage='url("'+img.src+'")';
+  if(img&&$('#jumpFace'))$('#jumpFace').style.backgroundImage='url("'+img.src+'")';
 
   /* Quiz */
   const Q=[
@@ -1144,24 +1170,38 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
     if(prev)h+='<a class="pg pg-prev" href="#'+prev+'"><small><span aria-hidden="true">→</span> הנושא הקודם</small><b>'+meta[prev].title+'</b><span>'+meta[prev].sub+'</span></a>';
     else if(next)h+='<a class="pg pg-prev" href="#learn"><small><span aria-hidden="true">→</span> חזרה</small><b>כל הנושאים</b><span>לבחור נושא אחר</span></a>';
     if(next)h+='<a class="pg pg-next '+meta[next].c+'" href="#'+next+'"><small>'+(i===ORDER.length-1?'סיימתם את כל הנושאים! מתחילים מחדש':'הנושא הבא')+' <span aria-hidden="true">←</span></small><b>'+meta[next].title+'</b><span>'+meta[next].sub+'</span><span class="ic" aria-hidden="true">'+meta[next].ic+'</span></a>';
-    h+='<a class="pg-home" href="#learn"><span class="jump-face" aria-hidden="true" style=\'background-image:'+faceUrl+'\'></span>כל הנושאים</a>';
     pg.innerHTML=h;wrap.appendChild(pg);
   });
-  // nav: home + topics only
-  const navList=$('#navList');
-  navList.querySelectorAll('a[href="#start"],a[href="#learn"]').forEach(a=>a.parentElement.remove());
-  const hl=document.createElement('li');hl.innerHTML='<a href="#top">בית</a>';navList.insertBefore(hl,navList.firstChild);
-  const navLinks=[...navList.querySelectorAll('a')];
+  // nav: compact bar + topic menu (all topics visible on every screen size)
+  const navEl=document.querySelector('nav.nav');
+  const HOME_IC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
+  const items=[{id:'top',name:'בית',sub:'הפתיח וכל האריחים',c:'c-blue',ic:HOME_IC},...ORDER.map(id=>({id,name:NAV_NAMES[id]||meta[id].title,sub:meta[id].title,c:meta[id].c,ic:meta[id].ic}))];
+  navEl.innerHTML='<div class="wrap nav-bar"><a class="nav-brand" href="#top" aria-label="בינה בקטנה, עמוד הבית"><span class="jump-face" aria-hidden="true" style=\'background-image:'+faceUrl+'\'></span><span>בינה בקטנה</span></a><span class="nav-where" id="navWhere"></span>'
+    +'<button type="button" class="nav-menu-btn" id="menuBtn" aria-expanded="false" aria-controls="topicMenu"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="mb-txt">כל הנושאים</span></button></div>'
+    +'<div class="topic-menu" id="topicMenu" hidden><div class="wrap"><ul class="tm-grid">'+items.map(x=>'<li><a class="tm-item '+x.c+'" href="#'+x.id+'"><span class="ic" aria-hidden="true">'+x.ic+'</span><span class="tm-t"><b>'+x.name+'</b><small>'+x.sub+'</small></span></a></li>').join('')+'</ul></div></div>';
+  const menuBtn=$('#menuBtn'),menu=$('#topicMenu'),where=$('#navWhere');
+  const navLinks=[...menu.querySelectorAll('a')];
+  function setMenu(open,returnFocus){menu.hidden=!open;menuBtn.setAttribute('aria-expanded',open);menuBtn.classList.toggle('open',open);
+    if(open){const cur=menu.querySelector('[aria-current]')||navLinks[0];cur.focus()}else if(returnFocus)menuBtn.focus()}
+  menuBtn.addEventListener('click',()=>setMenu(menu.hidden));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)setMenu(false,true)});
+  document.addEventListener('click',e=>{if(!menu.hidden&&!navEl.contains(e.target))setMenu(false)});
   // router
+  const footEl=document.querySelector('footer');
+  const jumpState=()=>{jump.classList.toggle('show',window.scrollY>700);
+    const ft=footEl?footEl.getBoundingClientRect().top:Infinity;const over=window.innerHeight-ft;
+    jump.style.bottom=over>0?(over+14)+'px':'';};
+  window.addEventListener('scroll',jumpState,{passive:true});window.addEventListener('resize',jumpState);
   const BASE=document.title;let current=null;
   function pageFor(id){if(!id||id==='top')return 'home';if(pages.includes(id))return id;const el=sec(id);if(!el)return 'home';const s=el.closest('[data-page]');return s?s.dataset.page:'home';}
   function show(id,focus){
     const p=pageFor(id);
     hero.hidden=p!=='home';HOME.forEach(x=>sec(x).hidden=p!=='home');
     pages.forEach(x=>{const s=sec(x);if(s)s.hidden=x!==p});
-    navLinks.forEach(a=>{const on=(a.getAttribute('href')==='#top'&&p==='home')||a.getAttribute('href')==='#'+p;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page');try{ns.scrollTo({left:a.offsetLeft-ns.clientWidth/2+a.offsetWidth/2,behavior:'auto'})}catch(e){}}else a.removeAttribute('aria-current')});
+    navLinks.forEach(a=>{const on=(a.getAttribute('href')==='#top'&&p==='home')||a.getAttribute('href')==='#'+p;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    where.textContent=p==='home'?'':(NAV_NAMES[p]||meta[p].title);if(!menu.hidden)setMenu(false);
     document.title=p==='home'?BASE:(NAV_NAMES[p]||meta[p].title)+' · '+BASE;
-    jump.classList.toggle('show',p!=='home');
+    jumpState();
     let target=null;
     if(p==='home'){target=(id&&id!=='top'&&sec(id))?sec(id):null;}
     else if(id!==p&&sec(id))target=sec(id);
