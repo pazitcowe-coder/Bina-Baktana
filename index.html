@@ -130,7 +130,7 @@ section{scroll-margin-top:72px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;margin-bottom:30px}
 .head>div{min-width:0;max-width:680px}
 .tagline{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:4px 13px;border-radius:999px;margin-bottom:12px}
-.head h2{font-size:clamp(30px,4.6vw,46px)}
+.head h2,.head h1{font-size:clamp(30px,4.6vw,46px)}
 .head p{color:var(--muted);font-size:17px;margin-top:10px}
 .new{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 11px;border-radius:999px;background:var(--sun-t);color:var(--sun-ink);white-space:nowrap}
 .new::before{content:"✦"}
@@ -162,7 +162,8 @@ section{scroll-margin-top:72px}
 .tile:hover{transform:translateY(-4px) rotate(-.4deg)}
 .tile .ic{background:var(--surface);margin-bottom:auto}
 .tile b{font-family:var(--f-display);font-weight:600;font-size:21px;margin-top:14px}
-.tile span{font-size:14.5px;color:var(--muted)}
+.tile span{font-size:15.5px;font-weight:500;color:var(--ink);opacity:.82}
+.tile.big span{opacity:.92}
 .tile::after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:var(--c);opacity:.09;left:-40px;bottom:-50px}
 .tile.big{grid-column:span 2;grid-row:span 2;background:var(--c);color:#fff;min-height:352px}
 .tile.big.c-blue{background:#2F5BEA}
@@ -574,16 +575,20 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
 .tm-item[aria-current]{box-shadow:inset 0 0 0 2.5px var(--c)}
 @media (prefers-reduced-motion: reduce){.topic-menu{animation:none}}
 @media (max-width:520px){.nav-brand>span:last-child{display:none}.tm-grid{grid-template-columns:1fr 1fr}.tm-t small{display:none}.nav-menu-btn{padding:10px 14px}}
+.org-logos{display:flex;align-items:center;gap:18px}
+.org-logos img{height:72px;width:auto;display:block}
+.org-sep{width:2px;height:54px;background:rgba(255,255,255,.45);border-radius:2px}
+@media (max-width:620px){.org-logos{gap:12px}.org-logos img{height:50px}.org-sep{height:38px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
-<span id="newTabNote" class="sr-only">נפתח בכרטיסייה חדשה</span>
+
 
 <header class="hero" id="top">
   <div class="wrap">
     <div class="top">
-      <div class="brand"><span class="brand-dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 20 5v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>מדור למידה דיגיטלית · אגף ההדרכה</div>
+      <div class="org-logos"><img src="data:image/webp;base64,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" alt="אגף ההדרכה"><span class="org-sep" aria-hidden="true"></span><img src="data:image/webp;base64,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" alt="מדור למידה דיגיטלית"></div>
       <span class="safe">חומר בלמ"ס בלבד</span>
     </div>
 
@@ -640,6 +645,8 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
 </nav>
 
 <main id="main" tabindex="-1">
+<span id="newTabNote" class="sr-only">נפתח בכרטיסייה חדשה</span>
+<div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
 
 <section class="start" id="start"><div class="wrap">
   <div class="steps3">
@@ -739,7 +746,7 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
       <details><summary>שכחתי את הסיסמה</summary><p>במחשב מירי, הפעילו את התוכנה "איפוס סיסמה רשת מירי" ועקבו אחר ההוראות. בכניסה הבאה הזינו את הסיסמה החדשה.</p></details>
       <details><summary>למה אין לי ג'ימייל?</summary><p>זה תקין. בחשבון הארגוני אין גישה לשירותי הדוא"ל.</p></details>
     </div>
-    <div class="card app-note c-sky"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>מהטלפון</b>פותחים את האפליקציה של Gemini או NotebookLM, לוחצים על שלושת הפסים למעלה וגוללים לתמונת המשתמש. בוחרים "בחירה בחשבון אחר", מזינים את כתובת החשבון הארגוני ומתחברים לפי הצעדים שלמעלה.</div></div>
+    <div class="card app-note c-sky"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>מהטלפון</b>פותחים את האפליקציה של Gemini או Gemini Notebook, לוחצים על שלושת הפסים למעלה וגוללים לתמונת המשתמש. בוחרים "בחירה בחשבון אחר", מזינים את כתובת החשבון הארגוני ומתחברים לפי הצעדים שלמעלה.</div></div>
   </div>
 </div></section>
 
@@ -747,7 +754,7 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
   <div class="head c-sky"><div><span class="tagline">ארגז הכלים</span><h2>מה כל כלי יודע לעשות</h2><p>הכלים של Google Workspace שעומדים לרשותכם. השניים הגדולים הם כלי הבינה המלאכותית.</p></div></div>
   <div class="tools">
     <div class="card tool star c-blue"><div class="tool-h"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z"/></svg></span><div><h3>Gemini</h3><small>צ'אט בינה מלאכותית</small></div></div><p>העוזר האישי שלכם: עוזר לכתוב מסמכים, לנתח נתונים, לסכם ישיבות ולמצוא רעיונות לפתרון בעיות מורכבות.</p></div>
-    <div class="card tool star c-lilac"><div class="tool-h"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6M8 16h3"/></svg></span><div><h3>NotebookLM</h3><small>מחקר וניהול מידע</small></div></div><p>מעלים מסמכים ומקבלים עליהם סיכומים ותשובות שמבוססות על המקורות שלכם. מפשט נושאים מורכבים, מכין שאלות חזרה ותדריכי לימוד.</p></div>
+    <div class="card tool star c-lilac"><div class="tool-h"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6M8 16h3"/></svg></span><div><h3>Gemini Notebook</h3><small>מחקר וניהול מידע · לשעבר Gemini Notebook</small></div></div><p>מעלים מסמכים ומקבלים עליהם סיכומים ותשובות שמבוססות על המקורות שלכם. מפשט נושאים מורכבים, מכין שאלות חזרה ותדריכי לימוד.</p></div>
     <div class="card tool c-sky"><div class="tool-h"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M9 12h8M9 16h8"/></svg></span><div><h3>Google Docs</h3><small>מסמכים</small></div></div><p>כתיבה ועריכה משותפת בזמן אמת, לנהלים, לדוחות ולסיכומי אירוע.</p></div>
     <div class="card tool c-mint"><div class="tool-h"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><div><h3>Google Sheets</h3><small>גיליונות</small></div></div><p>נתונים, חישובים וניתוחים. מעקב אחר תקציבים, כוח אדם ומשימות.</p></div>
     <div class="card tool c-sun"><div class="tool-h"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4"/></svg></span><div><h3>Google Slides</h3><small>מצגות</small></div></div><p>מצגות להדרכות, לישיבות סגל ולהצגת נתונים.</p></div>
@@ -835,7 +842,7 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
   <div class="head c-lilac"><div><span class="tagline">קריאה והעמקה</span><h2>מדריכים וקישורים</h2><p>המדריכים הרשמיים של גוגל, ישירות מהמקור.</p></div></div>
   <div class="links">
     <div class="link-col"><h3>מדריכים רשמיים של גוגל, בעברית</h3><div class="card">
-      <a class="lrow c-lilac" href="https://support.google.com/gemininotebook/?hl=iw&amp;sjid=16962245146565141103-EU#topic=16164070" target="_blank" rel="noopener"><span class="ic">?</span><div><b>מרכז העזרה של NotebookLM</b><small>המדריך הרשמי של גוגל לעבודה עם הכלי</small></div></a>
+      <a class="lrow c-lilac" href="https://support.google.com/gemininotebook/?hl=iw&amp;sjid=16962245146565141103-EU#topic=16164070" target="_blank" rel="noopener"><span class="ic">?</span><div><b>מרכז העזרה של Gemini Notebook</b><small>המדריך הרשמי של גוגל לעבודה עם הכלי</small></div></a>
       <a class="lrow c-lilac" href="https://support.google.com/gemini/?hl=iw" target="_blank" rel="noopener"><span class="ic">?</span><div><b>מרכז העזרה של Gemini</b><small>איך עובדים עם Gemini, שלב אחר שלב</small></div></a>
       <a class="lrow c-lilac" href="https://workspace.google.com/intl/iw/resources/ai/writing-effective-prompts/" target="_blank" rel="noopener"><span class="ic">✎</span><div><b>המדריך לכתיבת הנחיות למתחילים</b><small>איך כותבים פרומפט טוב ל־Gemini ב־Workspace</small></div></a>
       <a class="lrow c-lilac" href="https://workspace.google.com/intl/iw/resources/ai" target="_blank" rel="noopener"><span class="ic">✦</span><div><b>Gemini בעבודה</b><small>הנחיות ודוגמאות לפי תפקידים, ו־Gemini בתוך Docs, Sheets ו־Slides</small></div></a>
@@ -852,9 +859,15 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
 <section class="sec" id="news"><div class="wrap">
   <div class="head c-sky"><div><span class="tagline">להתעדכן</span><h2>מה חדש בכלים</h2><p>הזמינות לכלים בחשבון הארגוני תלויה בהגדרות הארגון.</p></div><span class="new">מדור חדש</span></div>
   <p class="swipe-hint" aria-hidden="true">החליקו הצידה לעוד ←</p><div class="news">
+    <div class="card c-blue"><time>דצמבר 2026</time><h3>Gemini Helium: מודל חדש</h3><p>מודל Gemini חדש, מהיר ואמין יותר במשימות מורכבות. זמין באפליקציית Gemini, ובהדרגה גם ב־Docs, Sheets ו־Slides.</p><a href="https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html" target="_blank" rel="noopener">להודעה הרשמית ←</a></div>
+    <div class="card c-lilac"><time>דצמבר 2026</time><h3>סקירה קולית סוחפת וקומיקס</h3><p>ב־Gemini Notebook אפשר ליצור סקירה קולית עם מוזיקה, אפקטים ועד 10 דוברים (בטא), וגם להפוך את החומר לקומיקס.</p><a href="https://workspaceupdates.googleblog.com/2026/12/more-ways-to-learn-with-immersive-audio-Overviews-and-comics-in-Gemini-Notebook.html" target="_blank" rel="noopener">להודעה הרשמית ←</a></div>
+    <div class="card c-coral"><time>דצמבר 2026</time><h3>ממסמך לסרטון ב־Vids</h3><p>Google Vids הופך מסמך Docs או PDF לסרטון, עם שליטה בסוג, באורך ובסגנון. שימושי במיוחד להדרכה.</p><a href="https://workspaceupdates.googleblog.com/2026/12/turn-google-docs-and-pdfs-into-higher-quality-customizable-videos-with-Google-Vids.html" target="_blank" rel="noopener">להודעה הרשמית ←</a></div>
+    <div class="card c-mint"><time>נובמבר 2026</time><h3>כרטיסיות חכמות יותר</h3><p>בכרטיסיות של Gemini Notebook יש עכשיו תמונות מתוך המקורות, סטופר לתרגול ותזכורות חזרה בטלפון.</p><a href="https://workspaceupdates.googleblog.com/2026/11/new-study-enhancements-for-flashcards-in-Gemini-Notebook.html" target="_blank" rel="noopener">להודעה הרשמית ←</a></div>
+    <div class="card c-sun"><time>נובמבר 2026</time><h3>שיתוף סקילים ב־Gemini</h3><p>סקילים הם הוראות קבועות ל־Gemini. עכשיו אפשר לשתף אותם ולצרף להם קבצים מ־Drive ומ־Gemini Notebook.</p><a href="https://workspaceupdates.googleblog.com/2026/11/share-skills-add-files-from-Drive-Notebook-Photos-to-skills-Gemini-app.html" target="_blank" rel="noopener">להודעה הרשמית ←</a></div>
+    <div class="card c-sky"><time>יולי 2026</time><h3>NotebookLM הוא עכשיו Gemini Notebook</h3><p>אותו כלי בשם חדש, שאפשר לעבוד איתו עכשיו גם מתוך אפליקציית Gemini.</p><a href="https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/" target="_blank" rel="noopener">להודעה הרשמית ←</a></div>
     <div class="card c-blue"><time>יולי 2025</time><h3>Gems בחלונית הצדדית</h3><p>העוזרים המותאמים של Gemini זמינים גם מתוך Docs, Sheets, Slides ו־Drive.</p><a href="https://support.google.com/gemini/answer/15236321" target="_blank" rel="noopener">למדריך הרשמי ←</a></div>
-    <div class="card c-lilac"><time>יולי 2025</time><h3>סקירות וידאו ב־NotebookLM</h3><p>לצד הסקירה הקולית, NotebookLM מפיק גם סקירת וידאו בפורמט של שקפים מוקראים.</p><a href="https://blog.google/technology/google-labs/notebooklm-video-overviews-studio-upgrades/" target="_blank" rel="noopener">להודעה הרשמית ←</a></div>
-    <div class="card c-mint"><time>מרץ 2026</time><h3>כרטיסיות, בחנים ושקפים</h3><p>NotebookLM שיפר את הכרטיסיות והבחנים והוסיף עריכת שקפים וסגנונות אינפוגרפיקה.</p><a href="https://workspaceupdates.googleblog.com/" target="_blank" rel="noopener">לבלוג העדכונים ←</a></div>
+    <div class="card c-lilac"><time>יולי 2025</time><h3>סקירות וידאו</h3><p>לצד הסקירה הקולית, Gemini Notebook מפיק גם סקירת וידאו בפורמט של שקפים מוקראים.</p><a href="https://blog.google/technology/google-labs/notebooklm-video-overviews-studio-upgrades/" target="_blank" rel="noopener">להודעה הרשמית ←</a></div>
+    <div class="card c-mint"><time>מרץ 2026</time><h3>כרטיסיות, בחנים ושקפים</h3><p>Gemini Notebook שיפר את הכרטיסיות והבחנים והוסיף עריכת שקפים וסגנונות אינפוגרפיקה.</p><a href="https://workspaceupdates.googleblog.com/" target="_blank" rel="noopener">לבלוג העדכונים ←</a></div>
   </div>
 </div></section>
 
@@ -878,7 +891,7 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
     <article class="card trend c-mint">
       <div class="tags"><span>סטנפורד</span><span>State of AI</span><span>סקר McKinsey</span></div>
       <h3>כולם כבר משתמשים. מעטים מרוויחים באמת</h3>
-      <div class="stat"><b>88%</b><span>מהארגונים שנסקרו משתמשים ב־AI בצורה כלשהי</span></div>
+      <div class="stat"><b>89%</b><span>מהארגונים שנסקרו משתמשים ב־AI בצורה כלשהי</span></div>
       <div class="bars"><div class="bar"><span>מרגישים יעילים יותר</span><i style="--w:100%"></i><em>80%</em></div><div class="bar"><span>מדווחים על רווח לארגון</span><i style="--w:46%"></i><em>37%</em></div><div class="bar"><span>"מצטיינים"</span><i style="--w:8%"></i><em>6%</em></div></div>
       <p>השימוש ב־AI הפך לסטנדרט בארגונים. אבל שימוש עדיין לא אומר תועלת: רוב העובדים מרגישים יעילים יותר, ורק מיעוט מהארגונים מדווחים על השפעה מדידה על התוצאות.</p>
       <div class="so"><strong>מה זה אומר לנו</strong>הפער הוא בין "יש לנו כלי" ל"יודעים להשתמש בו נכון". הדרכה, פרומפטים מוכנים ותרחישי שימוש ברורים הם מה שסוגר אותו.</div>
@@ -949,22 +962,37 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
 <section class="sec" id="a11y"><div class="wrap">
   <div class="head c-blue"><div><span class="tagline">לכולם</span><h2>הצהרת נגישות</h2><p>אנחנו רוצים שכל השוטרים והשוטרות יוכלו ללמוד כאן, כולל אנשים עם מוגבלות.</p></div></div>
   <div class="card a11y-card">
-    <p>האתר הותאם לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568 המבוסס על הנחיות WCAG 2.0 ברמה AA.</p>
+    <p>האתר הותאם לפי תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ולתקן הישראלי ת"י 5568 חלק 1, ברמה AA. האתר נבדק גם מול הנחיות WCAG 2.1 ברמה AA.</p>
+    <h3>התאמות הנגישות שבוצעו באתר</h3>
+    <ul>
+      <li>ניגודיות צבעים ברמה AA, במצב בהיר ובמצב כהה.</li>
+      <li>ניווט מלא במקלדת, סימון ברור של הרכיב שבפוקוס, וקישור "דילוג לתוכן הראשי" בראש כל עמוד.</li>
+      <li>מבנה כותרות היררכי ואזורים מסומנים (ניווט, תוכן ראשי, כותרת תחתונה), עם כותרת ראשית אחת לכל עמוד.</li>
+      <li>במעבר בין נושאים, שם העמוד בדפדפן מתעדכן והפוקוס עובר לכותרת העמוד החדש.</li>
+      <li>תפריט הנושאים נפתח ונסגר במקלדת (כולל מקש Esc), וקורא המסך מודיע אם הוא פתוח או סגור.</li>
+      <li>קורא המסך מודיע על קישורים שנפתחים בכרטיסייה חדשה, על תוצאות התרגול ועל העתקת פרומפט.</li>
+      <li>כפתור לעצירת התנועה בראש עמוד הבית, והתאמה להגדרת "הפחתת תנועה" במערכת ההפעלה.</li>
+      <li>טקסט חלופי לתמונות התוכן, וסימון תמונות קישוט כך שקורא המסך מדלג עליהן.</li>
+      <li>סימון שפה לקטעים באנגלית, כדי שקורא המסך יקריא אותם נכון.</li>
+      <li>תצוגה מותאמת לטלפון, לטאבלט ולמחשב, ואפשרות הגדלה של עד 200% בלי לאבד תוכן.</li>
+      <li>קובצי המצגות מתויגים, מוגדרת בהם שפה עברית, ולכל אחד כותרת מסמך ברורה.</li>
+    </ul>
     <h3>מגבלות ידועות</h3>
     <ul>
       <li>סרטונים, פודקאסטים וקורסים מקושרים מאתרים חיצוניים (YouTube, Spotify, Google ואחרים), ונגישותם באחריות האתרים האלה.</li>
-      <li>ייתכן שחלק מהמצגות בקובצי PDF אינן נגישות במלואן. אם צריך גרסה נגישה, פנו אלינו ונשלח אותה.</li>
+      <li>בחלק מהתמונות במצגות ה־PDF עדיין אין טקסט חלופי. אם צריך גרסה נגישה של מצגת, פנו אלינו ונשלח אותה.</li>
     </ul>
     <h3>נתקלתם בבעיה?</h3>
     <p>כתבו לנו ל־<a href="mailto:learning@police.gov.il">learning@police.gov.il</a> ופרטו את הבעיה ואת העמוד שבו נתקלתם בה. נחזור אליכם בהקדם.</p>
     <p class="a11y-date">עדכון אחרון של ההצהרה: דצמבר 2026</p>
   </div>
 </div></section>
-</main>
-
 <div class="jump" id="jump">
   <a class="jump-top" href="#top" aria-label="חזרה לראש העמוד"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 </div>
+</main>
+
+
 
 
 
@@ -985,10 +1013,13 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
   const mBtn=$('#motionBtn');
   function setStill(on){document.documentElement.classList.toggle('still',on);mBtn.setAttribute('aria-pressed',on);mBtn.textContent=on?'▶ הפעלת תנועה':'⏸ עצירת תנועה';try{localStorage.setItem('bina-still',on?'1':'0')}catch(e){}}
   if(mBtn){mBtn.addEventListener('click',()=>setStill(mBtn.getAttribute('aria-pressed')!=='true'));let st=false;try{st=localStorage.getItem('bina-still')==='1'}catch(e){}if(reduce)st=true;setStill(st);}
-  setTimeout(()=>document.querySelectorAll('a[target="_blank"]').forEach(a=>a.setAttribute('aria-describedby','newTabNote')),0);
+  setTimeout(()=>{document.querySelectorAll('a[target="_blank"]').forEach(a=>a.setAttribute('aria-describedby','newTabNote'));
+    document.querySelectorAll('main h3,main b,main small,main p,main span,main i,main dt,main dd,main li').forEach(e=>{if(e.children.length||e.closest('[lang]')!==document.documentElement)return;const t=e.textContent.trim();if(/[A-Za-z]{2,}/.test(t)&&!/[\u0590-\u05FF]/.test(t)&&t.split(/\s+/).length>=2)e.lang='en'});},0);
 
+  function announce(m){const r=document.getElementById('srStatus');if(!r)return;r.textContent='';setTimeout(()=>{r.textContent=m},60)}
+  window.announce=announce;
   function copyText(text,btn,label){
-    const done=()=>{btn.textContent='הועתק ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent=label;btn.classList.remove('done')},1800)};
+    const done=()=>{announce('הטקסט הועתק');btn.textContent='הועתק ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent=label;btn.classList.remove('done')},1800)};
     const fallback=()=>{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){btn.textContent='סמנו והעתיקו ידנית'}ta.remove()};
     try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}
   }
@@ -1016,7 +1047,7 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
     ['לצלם מסמך מסווג "שמור" ולבקש מ־Gemini לתמלל אותו.',false,'אסור. עיבוד חומר ברמת שמור ומעלה או בלמ"ס מוגבל אסור, כולל צילום ותמלול.'],
     ['להעלות רשימת שוטרים עם תפקידים כדי לבנות לוח תורנויות.',false,'אסור. אסור להעלות פרטי שוטרים ותפקידים.'],
     ['לשלב במצגת הדרכה תמונה שנוצרה ב־AI בלי לציין זאת.',false,'לא תקין. צריך לציין שהתוצר נוצר בבינה מלאכותית.'],
-    ['לסכם מאמר ציבורי ב־NotebookLM, ולבדוק את הסיכום מול המקור לפני שמשתמשים בו.',true,'מותר. חומר גלוי ובדיקה מול המקור. בדיוק ככה.'],
+    ['לסכם מאמר ציבורי ב־Gemini Notebook, ולבדוק את הסיכום מול המקור לפני שמשתמשים בו.',true,'מותר. חומר גלוי ובדיקה מול המקור. בדיוק ככה.'],
     ['להתחבר ל־Gemini עם הג׳ימייל הפרטי כדי לעבוד על מסמך עבודה.',false,'אסור. עובדים רק עם שם המשתמש והסיסמה המשטרתיים.']
   ];
   let right=0,answered=0;const qList=$('#qList');
@@ -1026,22 +1057,23 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
     c.querySelectorAll('.qbtn').forEach(b=>b.addEventListener('click',()=>{
       if(c.dataset.done)return;c.dataset.done=1;answered++;
       const ok=(b.dataset.v==='1')===q[1];if(ok)right++;
-      b.classList.add(ok?'pick-ok':'pick-bad');
+      b.classList.add(ok?'pick-ok':'pick-bad');b.setAttribute('aria-pressed','true');c.querySelectorAll('.qbtn').forEach(x=>x.setAttribute('aria-disabled','true'));
       const fb=document.createElement('div');fb.className='qfb '+(ok?'right':'wrong');fb.textContent=(ok?'נכון! ':'לא בדיוק. ')+q[2];c.appendChild(fb);
       $('#score').textContent=right+'/'+Q.length;
       $('#meterFill').style.width=(right/Q.length*100)+'%';
       if(answered===Q.length)$('#score').textContent=right+'/'+Q.length+(right===Q.length?' · מושלם!':' · כל הכבוד');
+      announce((ok?'נכון! ':'לא בדיוק. ')+q[2]+(answered===Q.length?' סיימתם: '+right+' מתוך '+Q.length+'.':''));
     }));
     qList.appendChild(c);
   });
 
   /* Prompts */
   const P=[
-    {t:'NotebookLM',h:'סיכום מסמך ארוך לתמצית מנהלים',p:'סכם את המסמך המצורף בעד חצי עמוד, בשפה ברורה ותמציתית, המיועדת למקבלי החלטות בכירים. כלול: (1) עיקרי הממצאים, (2) המלצות מרכזיות אם קיימות, (3) נקודות הדורשות החלטה או המשך טיפול. הימנע מפרטים משניים ומניסוחים משפטיים או טכניים שאינם נחוצים להבנת התמונה הכוללת.'},
+    {t:'Gemini Notebook',h:'סיכום מסמך ארוך לתמצית מנהלים',p:'סכם את המסמך המצורף בעד חצי עמוד, בשפה ברורה ותמציתית, המיועדת למקבלי החלטות בכירים. כלול: (1) עיקרי הממצאים, (2) המלצות מרכזיות אם קיימות, (3) נקודות הדורשות החלטה או המשך טיפול. הימנע מפרטים משניים ומניסוחים משפטיים או טכניים שאינם נחוצים להבנת התמונה הכוללת.'},
     {t:'Slides',h:'טיוטת מצגת תדריך מנקודות מפתח',p:'בהתבסס על נקודות המפתח הבאות: [הדבק כאן את הנקודות]\nהכן טיוטת מצגת תדריך בת 5–7 שקפים. עבור כל שקף ציין: כותרת, עד 3 נקודות תוכן עיקריות, והצעה לתרשים או לתמונה אם רלוונטי. שמור על ניסוח תמציתי המתאים למצגת בעל פה, לא לקריאה כטקסט רץ.'},
     {t:'Sheets',h:'ניתוח וסיכום נתונים בטבלה',p:'בהתבסס על הנתונים בטבלה, הצג: (1) שלוש המגמות או החריגות הבולטות ביותר, (2) התפלגות לפי הקטגוריה הרלוונטית (למשל סוג אירוע, אזור או תקופה), (3) הצעה לתרשים המתאים להצגת הממצאים. הצג את התשובה כטקסט מסודר ולא כנוסחה בלבד.'},
     {t:'Docs',h:'מכתב רשמי לפי מתכונת קבועה',p:'נסח מכתב רשמי בהתבסס על הפרטים הבאים:\nנמען: [שם/תפקיד]\nנושא: [נושא הפנייה]\nתוכן עיקרי: [הדבק כאן את הנקודות שיש לכלול]\nכתוב בעברית תקנית ורשמית, בטון מכבד וממוקד, במבנה מקובל של מכתב רשמי (פתיחה, גוף, סיכום ובקשה אם יש). אל תוסיף מידע שלא נמסר.'},
-    {t:'NotebookLM',n:1,h:'שאלות חזרה מחומר הדרכה',p:'על בסיס המקורות במחברת בלבד, הכן 8 שאלות אמריקאיות לבדיקת הבנה, לשוטרים בתחילת דרכם. לכל שאלה: 4 תשובות, סימון התשובה הנכונה והפניה למקום במקור שממנו היא לקוחה. אל תכלול שאלות על פרטים שאינם מופיעים במקורות.'},
+    {t:'Gemini Notebook',n:1,h:'שאלות חזרה מחומר הדרכה',p:'על בסיס המקורות במחברת בלבד, הכן 8 שאלות אמריקאיות לבדיקת הבנה, לשוטרים בתחילת דרכם. לכל שאלה: 4 תשובות, סימון התשובה הנכונה והפניה למקום במקור שממנו היא לקוחה. אל תכלול שאלות על פרטים שאינם מופיעים במקורות.'},
     {t:'Gems',n:1,h:'הוראות ל־Gem "עורך לשון רשמית"',p:'אתה עורך לשון לכתיבה רשמית בגוף ציבורי. בכל טקסט שאשלח: (1) תקן שגיאות כתיב, דקדוק ופיסוק, (2) העבר לעברית תקנית במשלב רשמי, (3) קצר משפטים ארוכים מ־25 מילים, (4) אל תשנה עובדות, שמות או מספרים, (5) החזר את הטקסט המתוקן ומתחתיו רשימה קצרה של השינויים העיקריים.'},
     {t:'Sheets',n:1,h:'הסבר נוסחה בשפה פשוטה',p:'הסבר לי בשפה פשוטה, צעד אחר צעד, מה עושה הנוסחה הבאה: [הדבק את הנוסחה]\nאחר כך הצע גרסה פשוטה יותר אם אפשר, וציין מה עלול לגרום לה להחזיר שגיאה.'},
     {t:'Gemini',n:1,h:'שיפור פרומפט שכתבתי',p:'זה פרומפט שכתבתי: [הדבק את הפרומפט]\nשאל אותי עד 3 שאלות הבהרה שיעזרו לך להבין מה אני צריך, ואחר כך כתוב גרסה משופרת שכוללת תפקיד, משימה, הקשר ופורמט.'}
@@ -1079,8 +1111,8 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
   /* Videos */
   const V=[
     ['dN8OqfI5Fas','c-blue','Gemini','7 יכולות של Gemini שיחסכו לכם שעות','סקירה קצרה של יכולות שימושיות לעבודה היומיומית. 4 דקות.','he'],
-    ['w2ONmSHPl-c','c-mint','NotebookLM','המדריך המהיר ל־NotebookLM','איך הופכים מסמכים לתוכן לימודי: סיכומים, שאלות וסקירות. 9 דקות.','he'],
-    ['vjjU7QEmpBM','c-mint','NotebookLM','מה חדש ב־NotebookLM','ד"ר רועי יוזביץ׳ מציג את השדרוגים האחרונים בכלי. 12 דקות.','he'],
+    ['w2ONmSHPl-c','c-mint','Gemini Notebook','המדריך המהיר ל־Gemini Notebook','איך הופכים מסמכים לתוכן לימודי: סיכומים, שאלות וסקירות. צולם כשהכלי עוד נקרא Gemini Notebook. 9 דקות.','he'],
+    ['vjjU7QEmpBM','c-mint','Gemini Notebook','מה חדש ב־Gemini Notebook','ד"ר רועי יוזביץ׳ מציג שדרוגים בכלי, מהתקופה שבה עוד נקרא Gemini Notebook. 12 דקות.','he'],
     ['svFGd-HKwjM','c-coral','זיופים','איך מזהים סרטון מזויף?','כאן חדשות על סרטוני הפייק שמתפשטים ברשת, ואיך לזהות אותם. 4 דקות.','he'],
     ['GncTg9ormEU','c-coral','זיופים','כיצד לזהות תוכן מזויף ברשת','מדריך מעשי של FakeReporter לזיהוי תמונות וסרטונים מזויפים. 5 דקות.','he'],
     ['JowM8oSpR_U','c-sky','מתקדמים','מלמדים את Gemini לעבוד בשיטה שלכם','מדריך ל־Gemini Skills: הוראות קבועות שחוסכות לכתוב את אותו פרומפט שוב. 4 דקות.','he'],
@@ -1122,7 +1154,8 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
     ['מודל שפה גדול','LLM','המנוע שמאחורי צ׳אטים כמו Gemini. הוא מנחש את המילה הבאה הסבירה ביותר, ולכן נשמע משכנע גם כשהוא טועה.','LLM = Large Language Model'],
     ['פרומפט','Prompt','ההנחיה שכותבים למערכת. ככל שהיא מפורטת יותר (תפקיד, משימה, הקשר, פורמט), התוצאה טובה יותר.'],
     ['הזיה','Hallucination','תשובה שנשמעת בטוחה אבל מומצאת, כמו מקור שלא קיים או נתון שגוי. בגלל זה בודקים כל פלט.'],
-    ['עיגון במקורות','Grounding','תשובה שמבוססת על המסמכים שהעליתם, ולא על הידע הכללי של המודל. זה היתרון הגדול של NotebookLM.'],
+    ['עיגון במקורות','Grounding','תשובה שמבוססת על המסמכים שהעליתם, ולא על הידע הכללי של המודל. זה היתרון הגדול של Gemini Notebook.'],
+    ['Gemini Notebook','Gemini Notebook','הכלי של גוגל ללמידה ולמחקר מתוך המסמכים שאתם מעלים: סיכומים, שאלות, סקירות קוליות, כרטיסיות ומצגות. עד יולי 2026 נקרא NotebookLM.'],
     ['Gem','Gem','גרסה מותאמת אישית של Gemini עם הוראות קבועות, כדי לא לכתוב את אותו פרומפט שוב ושוב.'],
     ['חלון הקשר','Context window','כמות הטקסט שהמודל "זוכר" בשיחה אחת. בשיחות ארוכות מאוד הוא עלול לשכוח פרטים מההתחלה.'],
     ['דיפפייק','Deepfake','תמונה, סרטון או הקלטה מזויפים שנוצרו ב־AI ונראים אמיתיים. בודקים את המקור לפני שמאמינים או מעבירים הלאה.'],
@@ -1162,7 +1195,8 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
       +'<div class="ph-row"><span class="ph-ic" aria-hidden="true">'+m.ic+'</span><div class="ph-slot"></div>'
       +'<div class="ph-tip"><span class="ph-face" aria-hidden="true" style=\'background-image:'+faceUrl+'\'></span><div class="ph-bubble"><b>בינה אומרת</b>'+TIPS[id]+'</div></div></div>'
       +(i>-1?'<div class="ph-steps"><span>נושא '+(i+1)+' מתוך '+ORDER.length+'</span><span class="ph-dots" aria-hidden="true">'+ORDER.map((x,k)=>'<i data-k="'+x+'"'+(k===i?' class="on"':'')+'></i>').join('')+'</span></div>':'')+'</div>';
-    if(head){ph.querySelector('.ph-slot').appendChild(head);const h=head.querySelector('h2');if(h)h.tabIndex=-1;}
+    s.querySelectorAll('h3').forEach(x=>x.setAttribute('aria-level','2'));s.querySelectorAll('h4').forEach(x=>x.setAttribute('aria-level','3'));
+    if(head){ph.querySelector('.ph-slot').appendChild(head);const h2=head.querySelector('h2');if(h2){const h1=document.createElement('h1');h1.innerHTML=h2.innerHTML;h1.tabIndex=-1;h2.replaceWith(h1);}}
     s.insertBefore(ph,s.firstChild);
     const pg=document.createElement('div');pg.className='pager';
     const prev=i>0?ORDER[i-1]:null,next=i>-1&&i<ORDER.length-1?ORDER[i+1]:(i===ORDER.length-1?ORDER[0]:null);
@@ -1172,6 +1206,7 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
     if(next)h+='<a class="pg pg-next '+meta[next].c+'" href="#'+next+'"><small>'+(i===ORDER.length-1?'סיימתם את כל הנושאים! מתחילים מחדש':'הנושא הבא')+' <span aria-hidden="true">←</span></small><b>'+meta[next].title+'</b><span>'+meta[next].sub+'</span><span class="ic" aria-hidden="true">'+meta[next].ic+'</span></a>';
     pg.innerHTML=h;wrap.appendChild(pg);
   });
+  document.querySelectorAll('footer h3').forEach(x=>x.setAttribute('aria-level','2'));
   // nav: compact bar + topic menu (all topics visible on every screen size)
   const navEl=document.querySelector('nav.nav');
   const HOME_IC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>';
@@ -1206,7 +1241,7 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
     if(p==='home'){target=(id&&id!=='top'&&sec(id))?sec(id):null;}
     else if(id!==p&&sec(id))target=sec(id);
     if(target){target.scrollIntoView({block:'start'});}else window.scrollTo(0,0);
-    if(focus){const h=(target&&target.querySelector('h2'))||(p==='home'?document.querySelector('.hero h1'):sec(p).querySelector('h2'));if(h){if(!h.hasAttribute('tabindex'))h.tabIndex=-1;h.focus({preventScroll:true})}}
+    if(focus){const h=(target&&target.querySelector('h2'))||(p==='home'?document.querySelector('.hero h1'):sec(p).querySelector('h1'));if(h){if(!h.hasAttribute('tabindex'))h.tabIndex=-1;h.focus({preventScroll:true})}}
     if(p!==current&&!reduce&&!document.documentElement.classList.contains('still')&&!document.startViewTransition){const el=p==='home'?$('main'):sec(p);el.classList.remove('page-enter');void el.offsetWidth;el.classList.add('page-enter');}
     current=p;
   }
@@ -1223,7 +1258,7 @@ footer p{opacity:.9;font-size:15px;margin-top:4px}
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
     const id=a.getAttribute('href').slice(1);
-    if(id==='main'){e.preventDefault();const h=current==='home'?document.querySelector('#learn h2'):sec(current).querySelector('h2');if(h){h.tabIndex=-1;h.focus()}return;}
+    if(id==='main'){e.preventDefault();const h=current==='home'?document.querySelector('#learn h2'):sec(current).querySelector('h1');if(h){h.tabIndex=-1;h.focus()}return;}
     if(a.classList.contains('jump-top')){e.preventDefault();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;}
     if(!id)return;
     e.preventDefault();try{go(id,a.closest('.tile,.pg-next'),true)}catch(err){show(id,true)}
